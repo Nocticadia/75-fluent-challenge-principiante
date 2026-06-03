@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>75 Fluent Challenge — Italiano</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b3a;
+    --verde-light: #2d9c57;
+    --rosso: #c8292a;
+    --rosso-light: #e84040;
+    --bianco: #f5f0e8;
+    --crema: #ede8dc;
+    --oro: #c9a84c;
+    --oro-light: #e8c96a;
+    --nero: #1a1410;
+    --grigio: #5c5448;
+    --grigio-light: #a09880;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--nero);
+    color: var(--bianco);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #0f0c08 0%, #1a1410 40%, #0d1f14 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,41,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(26,107,58,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 60%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .flag-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--verde) 33.3%, #f5f0e8 33.3% 66.6%, var(--rosso) 66.6%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--oro);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 10vw, 110px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title .verde { color: var(--verde-light); }
+  .hero-title .rosso { color: var(--rosso-light); }
+  .hero-title .gold { color: var(--oro); }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 28px);
+    color: var(--grigio-light);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--oro);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grigio-light);
+    margin-top: 6px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  /* RULES SECTION */
+  .section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--oro);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 48px;
+  }
+
+  /* DAILY RULES */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .rule-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .rule-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .rule-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .rule-card.verde::before { background: linear-gradient(90deg, var(--verde), var(--verde-light)); }
+  .rule-card.rosso::before { background: linear-gradient(90deg, var(--rosso), var(--rosso-light)); }
+  .rule-card.oro::before { background: linear-gradient(90deg, var(--oro), var(--oro-light)); }
+
+  .rule-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .rule-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--oro);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .rule-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .rule-desc {
+    font-size: 14px;
+    color: var(--grigio-light);
+    line-height: 1.6;
+  }
+
+  /* PHASE TIMELINE */
+  .phases {
+    position: relative;
+    padding: 80px 24px;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .phases-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .phase-card {
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-1 { background: linear-gradient(135deg, rgba(26,107,58,0.2) 0%, rgba(26,107,58,0.05) 100%); border: 1px solid rgba(45,156,87,0.3); }
+  .phase-2 { background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(201,168,76,0.03) 100%); border: 1px solid rgba(201,168,76,0.3); }
+  .phase-3 { background: linear-gradient(135deg, rgba(200,41,42,0.15) 0%, rgba(200,41,42,0.03) 100%); border: 1px solid rgba(200,41,42,0.3); }
+
+  .phase-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    opacity: 0.08;
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .phase-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  .phase-1 .phase-tag { background: rgba(45,156,87,0.2); color: var(--verde-light); }
+  .phase-2 .phase-tag { background: rgba(201,168,76,0.2); color: var(--oro-light); }
+  .phase-3 .phase-tag { background: rgba(232,64,64,0.2); color: var(--rosso-light); }
+
+  .phase-days {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .phase-name {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .phase-focus {
+    font-size: 13px;
+    color: var(--grigio-light);
+    line-height: 1.7;
+  }
+
+  .phase-focus li {
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  .phase-focus li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    opacity: 0.5;
+  }
+
+  /* WEEKLY SCHEDULE */
+  .schedule-wrap {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .week-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .week-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 8px 18px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--grigio-light);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .week-tab.active, .week-tab:hover {
+    background: var(--oro);
+    color: var(--nero);
+    border-color: var(--oro);
+  }
+
+  .day-schedule {
+    display: grid;
+    gap: 16px;
+  }
+
+  .day-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .day-block:hover {
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .day-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .day-it {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--oro);
+  }
+
+  .day-focus-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(201,168,76,0.1);
+    color: var(--oro-light);
+  }
+
+  .day-tasks {
+    padding: 20px 24px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .task-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .task-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--grigio-light);
+    min-width: 50px;
+    padding-top: 2px;
+  }
+
+  .task-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .dot-verde { background: var(--verde-light); }
+  .dot-rosso { background: var(--rosso-light); }
+  .dot-oro { background: var(--oro); }
+  .dot-bianco { background: rgba(255,255,255,0.4); }
+
+  .task-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--crema);
+  }
+
+  .task-text strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .task-text .rec {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--oro);
+    display: block;
+    margin-top: 3px;
+  }
+
+  /* RESOURCES */
+  .resources {
+    padding: 80px 24px;
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .resources-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .res-category {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .res-cat-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .res-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .res-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .res-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .res-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--crema);
+  }
+
+  .res-desc {
+    font-size: 11px;
+    color: var(--grigio-light);
+  }
+
+  .res-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(201,168,76,0.15);
+    color: var(--oro);
+    display: inline-block;
+    margin-top: 2px;
+  }
+
+  /* SONG SECTION */
+  .songs-section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .song-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.3s;
+  }
+
+  .song-card:hover {
+    border-color: var(--rosso-light);
+    transform: translateY(-3px);
+  }
+
+  .song-week {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--rosso-light);
+    margin-bottom: 8px;
+  }
+
+  .song-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .song-artist {
+    font-size: 12px;
+    color: var(--grigio-light);
+    margin-bottom: 8px;
+  }
+
+  .song-why {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* TIPS */
+  .tips {
+    padding: 80px 24px;
+    background: linear-gradient(180deg, rgba(26,107,58,0.05) 0%, rgba(200,41,42,0.05) 100%);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .tips-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .tips-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .tip-row {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    align-items: flex-start;
+  }
+
+  .tip-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--oro);
+    opacity: 0.4;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .tip-content {}
+
+  .tip-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .tip-text {
+    font-size: 13px;
+    color: var(--grigio-light);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 48px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-motto {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--oro);
+    margin-bottom: 12px;
+  }
+
+  .footer-sub {
+    font-size: 13px;
+    color: var(--grigio-light);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    margin: 0 24px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--nero); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="flag-stripe"></div>
+  <p class="hero-eyebrow">🇮🇹 Il tuo viaggio comincia ora</p>
+  <h1 class="hero-title">
+    <span class="verde">75</span> <span class="gold">Fluent</span><br>
+    <span class="rosso">Challenge</span>
+  </h1>
+  <p class="hero-subtitle">Il tuo piano completo per imparare l'italiano da zero</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">75</div>
+      <div class="stat-label">Días</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Tareas diarias</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">A2</div>
+      <div class="stat-label">Meta nivel</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">~2h</div>
+      <div class="stat-label">Por día</div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY RULES -->
+<section class="section">
+  <p class="section-label">Le regole del gioco</p>
+  <h2 class="section-title">Las 6 tareas diarias<br><em style="color:var(--grigio-light);font-family:'Playfair Display',serif;font-style:italic">sin excepción</em></h2>
+  <div class="rules-grid">
+    <div class="rule-card verde">
+      <span class="rule-icon">📚</span>
+      <p class="rule-time">60 MIN</p>
+      <h3 class="rule-title">Estudio formal</h3>
+      <p class="rule-desc">Gramática, vocabulario y estructuras. El núcleo del challenge. Sigue un método progresivo semana a semana.</p>
+    </div>
+    <div class="rule-card rosso">
+      <span class="rule-icon">📖</span>
+      <p class="rule-time">10 MIN</p>
+      <h3 class="rule-title">Lectura</h3>
+      <p class="rule-desc">Un capítulo corto o artículo en italiano. Empieza con textos para principiantes y avanza gradualmente.</p>
+    </div>
+    <div class="rule-card oro">
+      <span class="rule-icon">🎧</span>
+      <p class="rule-time">20-30 MIN</p>
+      <h3 class="rule-title">Inmersión auditiva</h3>
+      <p class="rule-desc">Podcast o video en italiano. El oído se entrena con la repetición. No importa si no entiendes todo al inicio.</p>
+    </div>
+    <div class="rule-card verde">
+      <span class="rule-icon">🎵</span>
+      <p class="rule-time">15-20 MIN</p>
+      <h3 class="rule-title">Traducción de canción</h3>
+      <p class="rule-desc">Elige una canción italiana, tradúcela línea por línea. Aprenderás vocabulario real y expresiones naturales.</p>
+    </div>
+    <div class="rule-card rosso">
+      <span class="rule-icon">🗣️</span>
+      <p class="rule-time">10 MIN</p>
+      <h3 class="rule-title">Hablar en italiano</h3>
+      <p class="rule-desc">Habla solo, con una app, o con un tutor. Describe tu día, practica diálogos o usa Italki / HelloTalk.</p>
+    </div>
+    <div class="rule-card oro">
+      <span class="rule-icon">✍️</span>
+      <p class="rule-time">10-15 MIN</p>
+      <h3 class="rule-title">Jornal en italiano</h3>
+      <p class="rule-desc">Escribe sobre tu día. Al inicio en español con palabras italianas, luego todo en italiano. ¡Sin miedo a los errores!</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASES -->
+<section class="phases">
+  <div class="phases-inner">
+    <p class="section-label">Il percorso</p>
+    <h2 class="section-title">3 Fases de 75 días</h2>
+    <div class="phase-grid">
+      <div class="phase-card phase-1">
+        <div class="phase-num">1</div>
+        <span class="phase-tag">Fase I</span>
+        <div class="phase-days">Días 1–25</div>
+        <div class="phase-name">🌱 Fondamenta — Los cimientos</div>
+        <ul class="phase-focus">
+          <li>Alfabeto, pronunciación y fonética</li>
+          <li>Saludos, presentaciones y números</li>
+          <li>Verbos essere & avere</li>
+          <li>Artículos definidos e indefinidos</li>
+          <li>Presente indicativo regular</li>
+          <li>Vocabulario básico (100-200 palabras)</li>
+          <li>Escucha: input comprensible nivel 0</li>
+        </ul>
+      </div>
+      <div class="phase-card phase-2">
+        <div class="phase-num">2</div>
+        <span class="phase-tag">Fase II</span>
+        <div class="phase-days">Días 26–50</div>
+        <div class="phase-name">🔥 Costruzione — Construyendo</div>
+        <ul class="phase-focus">
+          <li>Verbos irregulares más comunes</li>
+          <li>Passato prossimo (pasado)</li>
+          <li>Adjetivos y concordancia</li>
+          <li>Preposiciones articuladas</li>
+          <li>Pronombres directos e indirectos</li>
+          <li>Vocabulario: familia, comida, ciudad</li>
+          <li>Lectura: libros A1 en italiano</li>
+        </ul>
+      </div>
+      <div class="phase-card phase-3">
+        <div class="phase-num">3</div>
+        <span class="phase-tag">Fase III</span>
+        <div class="phase-days">Días 51–75</div>
+        <div class="phase-name">🚀 Espansione — Expandiendo</div>
+        <ul class="phase-focus">
+          <li>Futuro simple e imperfetto</li>
+          <li>Congiuntivo básico</li>
+          <li>Expresiones idiomáticas italianas</li>
+          <li>Conversación fluida en presente</li>
+          <li>Lectura de artículos simples reales</li>
+          <li>Escritura de párrafos completos</li>
+          <li>Meta: sostener conversación básica</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY PLAN -->
+<section class="schedule-wrap">
+  <p class="section-label">L'orario settimanale</p>
+  <h2 class="section-title">Plan semanal detallado<br><span style="color:var(--grigio-light);font-size:0.5em;font-family:'DM Sans',sans-serif;font-style:normal">Semanas 1–3 (Fase I)</span></h2>
+
+  <div class="day-schedule">
+
+    <!-- LUNES -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Lunes</div>
+        <div class="day-it">Lunedì</div>
+        <div class="day-focus-tag">Gramática + Vocab</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Duolingo (20 min) + Pimsleur Italian Audio (40 min)<br><span class="rec">Rec: Pimsleur Italian Level 1, Lección 1</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> "Italian for Beginners" — Capítulo 1<br><span class="rec">Alternativa: ItalianPod101 "Reading Practice" A1</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">20 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Escucha:</strong> Learn Italian with Lucrezia — YouTube<br><span class="rec">"Impara l'italiano con me" — episodio para principiantes</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Canción:</strong> "Azzurro" – Adriano Celentano<br><span class="rec">Vocabulario simple, ritmo claro, letra poética</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Preséntate en italiano (nombre, edad, ciudad)<br><span class="rec">Grábate en voz o usa HelloTalk</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> "Oggi ho cominciato il mio viaggio in italiano..."<br><span class="rec">Escribe al menos 5 frases simples</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARTES -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Martes</div>
+        <div class="day-it">Martedì</div>
+        <div class="day-focus-tag">Fonética + Presente</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Babbel Italian (20 min) + "Italian Grammar in Practice" Unidad 1<br><span class="rec">Foco: pronunciación de ce, ci, ge, gi, gn, gl</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> Short Stories in Italian (nivel A1) — Olly Richards<br><span class="rec">Historia 1: leer despacio, anotar palabras nuevas</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">25 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Podcast:</strong> "Coffee Break Italian" — Temporada 1, Ep.1<br><span class="rec">Perfecto para principiantes absolutos</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Canción:</strong> Continúa con "Azzurro" — memoriza el estribillo<br><span class="rec">Canta mientras lees la traducción</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Practica saludos y frases del día (Ciao, Buongiorno, Come stai?)<br><span class="rec">App: Speeko o simplemente habla solo en casa</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> Describe tu rutina mañanera en italiano básico<br><span class="rec">"Mi sveglio alle... Faccio colazione..."</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIÉRCOLES -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Miércoles</div>
+        <div class="day-it">Mercoledì</div>
+        <div class="day-focus-tag">Verbos essere & avere</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Anki — tarjetas de vocabulario básico (30 min) + Gramática: verbo essere & avere (30 min)<br><span class="rec">Descarga el mazo "Italian Core 2000" en Anki</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> Página web "One World Italiano" — artículo A1<br><span class="rec">oneworlditaliano.com tiene textos graduados</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">20 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Video:</strong> Italiano Automatico — YouTube<br><span class="rec">Videos lentos y claros para principiantes</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Nueva canción:</strong> "Volare" – Dean Martin / Domenico Modugno<br><span class="rec">Clásico absoluto, vocabulario de sueños y vuelo</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Describe 5 objetos de tu habitación en italiano<br><span class="rec">"Questo è un libro. Questa è una sedia..."</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> Yo soy... / Yo tengo... (practica essere/avere)<br><span class="rec">"Sono colombiano/a. Ho [edad] anni. Ho..."</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JUEVES -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Jueves</div>
+        <div class="day-it">Giovedì</div>
+        <div class="day-focus-tag">Vocabulario + Números</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Pimsleur Lección 2 (30 min) + Números 1-100 y días de la semana (30 min)<br><span class="rec">Practica números con un dado o reloj</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> "Short Stories in Italian" — Historia 2<br><span class="rec">Intenta adivinar palabras por contexto antes de buscarlas</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">25 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Podcast:</strong> "Coffee Break Italian" — Ep. 2<br><span class="rec">Toma notas de frases nuevas</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Canción:</strong> "Nel blu dipinto di blu (Volare)" — profundiza la traducción<br><span class="rec">Aprende el significado de cada metáfora</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Pide algo en una tienda imaginaria en italiano<br><span class="rec">"Vorrei... Quanto costa? Grazie mille!"</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> ¿Qué día es hoy? Describe el clima y tus planes<br><span class="rec">"Oggi è giovedì. Il tempo è..."</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIERNES -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Viernes</div>
+        <div class="day-it">Venerdì</div>
+        <div class="day-focus-tag">Repaso + Conversación</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Repaso semanal con Anki (20 min) + Repaso gramática de la semana (40 min)<br><span class="rec">Haz un mini test: escribe 10 frases sin mirar notas</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> Subtítulos en italiano de un video corto<br><span class="rec">YouTube: activa CC en italiano en cualquier video sencillo</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">20 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Video:</strong> "Italia chiama" en YouTube o RAI Easy Italian<br><span class="rec">Easy Italian: entrevistas en la calle con subtítulos</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Nueva canción:</strong> "O Sole Mio" (canción napolitana clásica)<br><span class="rec">Tradúcela completa, es hermosa y llena de vocabulario</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Italki — reserva una sesión con tutor (o practica solo)<br><span class="rec">italki.com tiene tutores desde $5/hora para principiantes</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> Reflexión de la semana: ¿qué aprendiste?<br><span class="rec">"Questa settimana ho imparato..."</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SÁBADO -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Sábado</div>
+        <div class="day-it">Sabato</div>
+        <div class="day-focus-tag">Inmersión cultural</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Gramática nueva: presente de verbos -are (parlare, mangiare, studiare)<br><span class="rec">Libro: "Practice Makes Perfect: Italian Grammar" de Marcel Danesi</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> "Diario di un debole mentale" — versión simplificada<br><span class="rec">O cualquier cuento infantil en italiano (fiabe italiane)</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">30 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Película/Serie:</strong> "Suburra" (Netflix) — con subtítulos en italiano<br><span class="rec">No te preocupes si no entiendes, el oído se adapta</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Canción libre:</strong> Elige tú una canción que te guste en italiano<br><span class="rec">Suggestions: Elisa, Laura Pausini, Zucchero, Jovanotti</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Habla sobre la película/serie que viste<br><span class="rec">"Ho visto... Mi è piaciuto/a perché..."</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> Escribe sobre algo de cultura italiana que te llamó la atención<br><span class="rec">Comida, arquitectura, historia, moda...</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOMINGO -->
+    <div class="day-block">
+      <div class="day-header">
+        <div class="day-name">Domingo</div>
+        <div class="day-it">Domenica</div>
+        <div class="day-focus-tag">Consolidación</div>
+      </div>
+      <div class="day-tasks">
+        <div class="task-row">
+          <span class="task-time">60 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>📚 Estudio:</strong> Repaso total de la semana + introducción de tema de la próxima semana<br><span class="rec">Escribe un resumen de lo que sabes hasta ahora</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>📖 Lectura:</strong> Menú de un restaurante italiano online<br><span class="rec">Google: "menù ristorante Roma" — aprende vocabulario de comida real</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">20 min</span>
+          <span class="task-dot dot-oro"></span>
+          <div class="task-text"><strong>🎧 Relajado:</strong> Música italiana de fondo mientras haces algo cotidiano<br><span class="rec">Playlist: "Musica italiana classica" en Spotify</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">15 min</span>
+          <span class="task-dot dot-rosso"></span>
+          <div class="task-text"><strong>🎵 Repaso:</strong> Canta las canciones que tradujiste esta semana<br><span class="rec">La memoria muscular de cantar refuerza la fonética</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-verde"></span>
+          <div class="task-text"><strong>🗣️ Hablar:</strong> Monólogo libre: describe tu semana en italiano<br><span class="rec">No pares aunque cometas errores, ¡fluidez antes que perfección!</span></div>
+        </div>
+        <div class="task-row">
+          <span class="task-time">10 min</span>
+          <span class="task-dot dot-bianco"></span>
+          <div class="task-text"><strong>✍️ Jornal:</strong> Planifica la próxima semana en italiano<br><span class="rec">"La settimana prossima voglio imparare..."</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources">
+  <div class="resources-inner">
+    <p class="section-label">Strumenti consigliati</p>
+    <h2 class="section-title">Recursos recomendados</h2>
+    <div class="res-grid">
+
+      <div class="res-category">
+        <div class="res-cat-icon">📱</div>
+        <h3 class="res-cat-title">Apps de estudio</h3>
+        <ul class="res-list">
+          <li class="res-item">
+            <span class="res-name">Duolingo</span>
+            <span class="res-desc">Gamificado, ideal para comenzar y mantener el hábito diario</span>
+            <span class="res-level">Gratis · A1</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Pimsleur Italian</span>
+            <span class="res-desc">Método auditivo, perfecto para pronunciación y conversación</span>
+            <span class="res-level">Pago · A1-B1</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Anki</span>
+            <span class="res-desc">Tarjetas de memoria espaciada, descarga mazo "Italian Core 2000"</span>
+            <span class="res-level">Gratis · Todos</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Babbel</span>
+            <span class="res-desc">Conversacional, lecciones cortas y contextuales</span>
+            <span class="res-level">Pago · A1-B1</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-category">
+        <div class="res-cat-icon">🎧</div>
+        <h3 class="res-cat-title">Podcasts</h3>
+        <ul class="res-list">
+          <li class="res-item">
+            <span class="res-name">Coffee Break Italian</span>
+            <span class="res-desc">El mejor podcast para principiantes. Mark & Katie explican todo con claridad</span>
+            <span class="res-level">Gratis · A1-B2</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">ItalianPod101</span>
+            <span class="res-desc">Audio lecciones graduadas, amplio catálogo para todos los niveles</span>
+            <span class="res-level">Freemium · A1-C1</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">News in Slow Italian</span>
+            <span class="res-desc">Noticias habladas lento con transcripción. Para cuando llegues a A2</span>
+            <span class="res-level">Pago · A2-B2</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Italiano Bello</span>
+            <span class="res-desc">Conversaciones naturales con subtítulos. Muy auténtico</span>
+            <span class="res-level">Gratis · A2+</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-category">
+        <div class="res-cat-icon">📺</div>
+        <h3 class="res-cat-title">YouTube / Video</h3>
+        <ul class="res-list">
+          <li class="res-item">
+            <span class="res-name">Learn Italian with Lucrezia</span>
+            <span class="res-desc">Nativa italiana, videos lentos y perfectamente explicados</span>
+            <span class="res-level">Gratis · A1-B2</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Italiano Automatico</span>
+            <span class="res-desc">Alberto Arrighini, método de input comprensible</span>
+            <span class="res-level">Gratis · A1-B1</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Easy Italian (YouTube)</span>
+            <span class="res-desc">Entrevistas en la calle, subtítulos IT/EN, muy auténtico</span>
+            <span class="res-level">Gratis · A2+</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">RAI Play (rai.it)</span>
+            <span class="res-desc">Televisión italiana oficial. Documentales, noticias, series</span>
+            <span class="res-level">Gratis · B1+</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-category">
+        <div class="res-cat-icon">📚</div>
+        <h3 class="res-cat-title">Libros / Lectura</h3>
+        <ul class="res-list">
+          <li class="res-item">
+            <span class="res-name">Short Stories in Italian</span>
+            <span class="res-desc">Olly Richards — 8 historias graduadas A1-A2 con glosario</span>
+            <span class="res-level">Pago · A1-A2</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Practice Makes Perfect: Italian Grammar</span>
+            <span class="res-desc">Marcel Danesi — gramática clara con ejercicios</span>
+            <span class="res-level">Pago · A1-B1</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">One World Italiano</span>
+            <span class="res-desc">oneworlditaliano.com — textos graduados gratuitos online</span>
+            <span class="res-level">Gratis · A1-C1</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Pinocchio (original)</span>
+            <span class="res-desc">Para la Fase III — lenguaje accesible, icónico</span>
+            <span class="res-level">Gratis · A2-B1</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-category">
+        <div class="res-cat-icon">🗣️</div>
+        <h3 class="res-cat-title">Hablar / Conversar</h3>
+        <ul class="res-list">
+          <li class="res-item">
+            <span class="res-name">Italki</span>
+            <span class="res-desc">Tutores nativos desde $5-10/hora. Busca "community tutor"</span>
+            <span class="res-level">Pago · Todos</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">HelloTalk</span>
+            <span class="res-desc">Intercambio de idiomas con nativos italianos gratis</span>
+            <span class="res-level">Freemium · Todos</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Tandem</span>
+            <span class="res-desc">Similar a HelloTalk, interfaz más cuidada</span>
+            <span class="res-level">Freemium · Todos</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Speakly</span>
+            <span class="res-desc">Vocabulario estadístico: aprende las 4000 palabras más usadas</span>
+            <span class="res-level">Pago · A1-B2</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-category">
+        <div class="res-cat-icon">🎬</div>
+        <h3 class="res-cat-title">Series / Películas</h3>
+        <ul class="res-list">
+          <li class="res-item">
+            <span class="res-name">Suburra (Netflix)</span>
+            <span class="res-desc">Thriller romano, italiano coloquial real. Subtítulos en IT</span>
+            <span class="res-level">Netflix · A2+</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">Gomorra (HBO/Sky)</span>
+            <span class="res-desc">Dialecto napolitano — desafiante pero fascinante</span>
+            <span class="res-level">B1+</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">La vita è bella (1997)</span>
+            <span class="res-desc">Clásico de Benigni, italiano muy claro y emotivo</span>
+            <span class="res-level">A2+</span>
+          </li>
+          <li class="res-item">
+            <span class="res-name">My Brilliant Friend (L'amica geniale)</span>
+            <span class="res-desc">HBO — basada en Elena Ferrante, italiano precioso</span>
+            <span class="res-level">HBO · A2+</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SONGS -->
+<section class="songs-section">
+  <p class="section-label">Canzoni da tradurre</p>
+  <h2 class="section-title">Plan de canciones<br><span style="color:var(--grigio-light);font-size:0.5em;font-family:'DM Sans',sans-serif">Semanas 1–10 sugeridas</span></h2>
+  <div class="songs-grid">
+    <div class="song-card">
+      <div class="song-week">SEMANA 1</div>
+      <div class="song-title">Azzurro</div>
+      <div class="song-artist">Adriano Celentano</div>
+      <div class="song-why">Vocabulario simple, ritmo lento, italiano claro</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 2</div>
+      <div class="song-title">Volare</div>
+      <div class="song-artist">Domenico Modugno</div>
+      <div class="song-why">Clásico mundial, metáforas hermosas</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 3</div>
+      <div class="song-title">Grande grande grande</div>
+      <div class="song-artist">Mina</div>
+      <div class="song-why">Adjetivos y emociones, vocabulario afectivo</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 4</div>
+      <div class="song-title">La solitudine</div>
+      <div class="song-artist">Laura Pausini</div>
+      <div class="song-why">Italiano moderno y claro, ganadora del Festival di Sanremo</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 5</div>
+      <div class="song-title">Almeno tu nell'universo</div>
+      <div class="song-artist">Mia Martini</div>
+      <div class="song-why">Vocabulario poético, preposiciones en contexto</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 6</div>
+      <div class="song-title">A modo mio</div>
+      <div class="song-artist">Zucchero</div>
+      <div class="song-why">Rock italiano, frases coloquiales cotidianas</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 7</div>
+      <div class="song-title">L'italiano</div>
+      <div class="song-artist">Toto Cutugno</div>
+      <div class="song-why">¡Es una clase de italiano en sí misma!</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 8</div>
+      <div class="song-title">Quello che le donne non dicono</div>
+      <div class="song-artist">Fiorella Mannoia</div>
+      <div class="song-why">Vocabulario sobre sentimientos, frases complejas</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 9</div>
+      <div class="song-title">Rolls Royce</div>
+      <div class="song-artist">Achille Lauro</div>
+      <div class="song-why">Italiano contemporáneo y urbano</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">SEMANA 10</div>
+      <div class="song-title">Supereroi</div>
+      <div class="song-artist">Mr. Rain</div>
+      <div class="song-why">Pop actual, léxico emocional moderno</div>
+    </div>
+    <div class="song-card">
+      <div class="song-week">LIBRE</div>
+      <div class="song-title">Festival di Sanremo</div>
+      <div class="song-artist">Varios artistas</div>
+      <div class="song-why">Elige cualquier canción del festival. Todo italiano puro</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips">
+  <div class="tips-inner">
+    <p class="section-label">Consigli d'oro</p>
+    <h2 class="section-title">Tips para no rendirte</h2>
+    <div class="tips-grid">
+      <div class="tip-row">
+        <div class="tip-num">01</div>
+        <div class="tip-content">
+          <div class="tip-title">🎯 No busques la perfección, busca la comprensión</div>
+          <div class="tip-text">En las primeras semanas, un 30% de comprensión auditiva es éxito. Tu cerebro está mapeando un sistema fonético nuevo. No te frustres, confía en el proceso.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">02</div>
+        <div class="tip-content">
+          <div class="tip-title">🇮🇹 El italiano es español con acento musical</div>
+          <div class="tip-text">Como hispanohablante tienes una ventaja enorme. 80% del vocabulario italiano tiene raíz latina compartida. "parlare = hablar", "mangiare = comer", "dormire = dormir". Usa eso a tu favor.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">03</div>
+        <div class="tip-content">
+          <div class="tip-title">📓 El jornal es la clave secreta</div>
+          <div class="tip-text">Escribe aunque sea "Oggi ho fatto colazione e poi ho studiato." Las frases cortas y reales construyen fluidez más rápido que cualquier ejercicio de gramática. Al día 75 releerás las primeras páginas con asombro.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">04</div>
+        <div class="tip-content">
+          <div class="tip-title">🎵 Canta en la ducha, en el carro, mientras cocinas</div>
+          <div class="tip-text">Las canciones que tradujiste son tuyas. Cantarlas activa la memoria muscular. La fonética italiana es rítmica y musical; cantarla es la forma más natural de aprenderla.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">05</div>
+        <div class="tip-content">
+          <div class="tip-title">📱 Cambia el idioma de tu teléfono a italiano</div>
+          <div class="tip-text">Desde el día 1. "Impostazioni, fotocamera, messaggi" — ves estas palabras 50 veces al día. La inmersión pasiva es gratuita y acumulativa.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-num">06</div>
+        <div class="tip-content">
+          <div class="tip-title">🔁 Si fallas un día, la regla es simple</div>
+          <div class="tip-text">El reto se reinicia desde el día 1. No importa si estás en el día 60. Esto no es crueldad — es lo que hace que el compromiso sea real. Tener esto claro desde el principio te da mentalidad de maratonista, no de velocista.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-motto">"Chi vuole, può."</p>
+  <p class="footer-sub">Quien quiere, puede. · 75 días · Un italiano alla volta · Buona fortuna! 🇮🇹</p>
+</footer>
+
+</body>
+</html>
